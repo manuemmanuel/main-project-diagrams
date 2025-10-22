@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Diagram Text Query Flow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="activity.css">
+</head>
+<body>
+        <!-- Inline SVG UML Activity Diagram for VisionGuard text query flow -->
+        <svg
+            class="activity-diagram"
+            role="img"
+            aria-labelledby="diagram-desc"
+            viewBox="0 0 1200 1250"
+            preserveAspectRatio="xMidYMid meet"
+        >
+            <desc id="diagram-desc">UML activity diagram showing the flow from user entering a text query to delivering clips, including a fork for permission lookup and query encoding, a join before search, decision on matches found, and distinct paths for yes and no outcomes with appropriate logging and end state.</desc>
+
+            <!-- Arrowhead markers -->
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead"/>
+                </marker>
+                <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead green"/>
+                </marker>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead red"/>
+                </marker>
+            </defs>
+
+            <!-- Swimlane background (optional minimal grid/guide can be omitted for minimalist theme) -->
+
+            <!-- Start node: filled circle labeled Start -->
+            <!-- UML: Initial Node -->
+            <g class="node start" transform="translate(600, 90)">
+                <circle cx="0" cy="0" r="18" class="filled"/>
+                <text x="0" y="-28" class="label" text-anchor="middle">Start</text>
+            </g>
+
+            <!-- Action: User enters text query -->
+            <!-- UML: Action (rounded rectangle) -->
+            <g class="node action" transform="translate(600, 140)">
+                <rect x="-120" y="-26" rx="12" ry="12" width="240" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">User enters text query</text>
+            </g>
+
+            <!-- Action: Frontend sends query to API -->
+            <g class="node action" transform="translate(600, 240)">
+                <rect x="-150" y="-26" rx="12" ry="12" width="300" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Frontend sends query to API</text>
+            </g>
+
+            <!-- Fork node: thick horizontal bar -->
+            <!-- UML: Fork -->
+            <g class="node fork" transform="translate(600, 310)">
+                <line x1="-340" y1="0" x2="340" y2="0" class="fork-line"/>
+            </g>
+
+            <!-- Parallel Action Left: Lookup user permissions -->
+            <!-- UML: Parallel action after fork (left) -->
+            <g class="node action" transform="translate(260, 400)">
+                <rect x="-140" y="-26" rx="12" ry="12" width="280" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Lookup user permissions</text>
+            </g>
+
+            <!-- Parallel Action Right: Encode query with CLIP or LLM -->
+            <!-- UML: Parallel action after fork (right) -->
+            <g class="node action" transform="translate(940, 400)">
+                <rect x="-170" y="-26" rx="12" ry="12" width="340" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Encode query with CLIP or LLM</text>
+            </g>
+
+            <!-- Join node: thick horizontal bar to synchronize -->
+            <!-- UML: Join -->
+            <g class="node join" transform="translate(600, 480)">
+                <line x1="-340" y1="0" x2="340" y2="0" class="join-line"/>
+            </g>
+
+            <!-- Action: Validate user permissions (after join) -->
+            <g class="node action" transform="translate(600, 560)">
+                <rect x="-140" y="-26" rx="12" ry="12" width="280" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Validate user permissions</text>
+            </g>
+
+            <!-- Action: Search FAISS image index for top N frames -->
+            <g class="node action" transform="translate(600, 640)">
+                <rect x="-220" y="-26" rx="12" ry="12" width="440" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Search FAISS image index for top N frames</text>
+            </g>
+
+            <!-- Action: Filter candidates by object labels time range and zones -->
+            <g class="node action" transform="translate(600, 720)">
+                <rect x="-270" y="-26" rx="12" ry="12" width="540" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Filter candidates by object labels time range and zones</text>
+            </g>
+
+            <!-- Decision: Matches found? -->
+            <!-- UML: Decision (diamond) -->
+            <g class="node decision" transform="translate(600, 810)">
+                <polygon points="0,-30 30,0 0,30 -30,0"/>
+                <text x="0" y="55" class="label" text-anchor="middle">Matches found?</text>
+            </g>
+
+            <!-- YES path (green) to actions: Rank -> Enqueue -> Log query and results -> Return timestamps thumbnails and clip links to user -> End -->
+            <!-- Actions on YES branch -->
+            <g class="node action" transform="translate(960, 860)">
+                <rect x="-230" y="-26" rx="12" ry="12" width="460" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Rank results by similarity and confidence</text>
+            </g>
+
+            <g class="node action" transform="translate(960, 940)">
+                <rect x="-160" y="-26" rx="12" ry="12" width="320" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Enqueue clip generation jobs</text>
+            </g>
+
+            <g class="node action" transform="translate(960, 1020)">
+                <rect x="-110" y="-26" rx="12" ry="12" width="220" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Log query and results</text>
+            </g>
+
+            <g class="node action" transform="translate(960, 1100)">
+                <rect x="-240" y="-26" rx="12" ry="12" width="480" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Return timestamps thumbnails and clip links to user</text>
+            </g>
+
+            <!-- End node (bullseye) for YES path -->
+            <!-- UML: Final Node (bullseye) -->
+            <g class="node end" transform="translate(960, 1185)">
+                <circle cx="0" cy="0" r="18" class="end-outer"/>
+                <circle cx="0" cy="0" r="8" class="end-inner"/>
+            </g>
+
+            <!-- NO path (red) to actions: Return no results to user -> Log query -> End -->
+            <g class="node action" transform="translate(260, 860)">
+                <rect x="-140" y="-26" rx="12" ry="12" width="280" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Return no results to user</text>
+            </g>
+
+            <g class="node action" transform="translate(260, 940)">
+                <rect x="-60" y="-26" rx="12" ry="12" width="120" height="52"/>
+                <text x="0" y="6" class="label" text-anchor="middle">Log query</text>
+            </g>
+
+            <!-- Removed separate NO end node to use a single common stop -->
+
+            <!-- CONNECTORS -->
+            <!-- Start -> User enters text query -->
+            <line x1="600" y1="108" x2="600" y2="128" class="flow" marker-end="url(#arrow)"/>
+            <!-- User enters -> Frontend sends -->
+            <line x1="600" y1="166" x2="600" y2="214" class="flow" marker-end="url(#arrow)"/>
+            <!-- Frontend sends -> Fork -->
+            <line x1="600" y1="266" x2="600" y2="304" class="flow" marker-end="url(#arrow)"/>
+
+            <!-- Fork to parallel actions (straight verticals with arrowheads into actions) -->
+            <line x1="260" y1="310" x2="260" y2="374" class="flow" marker-end="url(#arrow)"/>
+            <line x1="940" y1="310" x2="940" y2="374" class="flow" marker-end="url(#arrow)"/>
+
+            <!-- Parallel actions back to Join as straight verticals (no elbows) -->
+            <line x1="260" y1="426" x2="260" y2="480" class="flow"/>
+            <line x1="940" y1="426" x2="940" y2="480" class="flow"/>
+
+            <!-- Join -> Validate permissions -->
+            <line x1="600" y1="486" x2="600" y2="534" class="flow" marker-end="url(#arrow)"/>
+            <!-- Validate -> Search -->
+            <line x1="600" y1="586" x2="600" y2="614" class="flow" marker-end="url(#arrow)"/>
+            <!-- Search -> Filter -->
+            <line x1="600" y1="666" x2="600" y2="694" class="flow" marker-end="url(#arrow)"/>
+            <!-- Filter -> Decision -->
+            <line x1="600" y1="746" x2="600" y2="780" class="flow" marker-end="url(#arrow)"/>
+
+            <!-- Decision branches with colored arrows and labels -->
+            <!-- YES (green) to right side -->
+            <!-- 90-degree yes branch to first yes action -->
+            <path d="M 630 810 L 960 810 L 960 834" class="flow green" marker-end="url(#arrow-green)"/>
+            <text x="700" y="785" class="flow-label green">if yes</text>
+
+            <!-- Chain along YES path -->
+            <line x1="960" y1="886" x2="960" y2="914" class="flow green" marker-end="url(#arrow-green)"/>
+            <line x1="960" y1="966" x2="960" y2="994" class="flow green" marker-end="url(#arrow-green)"/>
+            <line x1="960" y1="1046" x2="960" y2="1074" class="flow green" marker-end="url(#arrow-green)"/>
+            <line x1="960" y1="1126" x2="960" y2="1167" class="flow green" marker-end="url(#arrow-green)"/>
+
+            <!-- NO (red) to left side -->
+            <!-- 90-degree no branch to first no action -->
+            <path d="M 570 810 L 260 810 L 260 834" class="flow red" marker-end="url(#arrow-red)"/>
+            <text x="420" y="785" class="flow-label red">if no</text>
+
+            <!-- Chain along NO path -->
+            <line x1="260" y1="886" x2="260" y2="914" class="flow red" marker-end="url(#arrow-red)"/>
+            <line x1="260" y1="966" x2="260" y2="974" class="flow red"/>
+            <!-- Route NO branch down then across to the common end node on the right; enter from left side of the end node -->
+            <path d="M 260 974 L 260 1185 L 900 1185 L 942 1185" class="flow red" marker-end="url(#arrow-red)"/>
+        </svg>
+</body>
+</html>
+
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequence Diagram Image Based Face Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sequence.css">
+</head>
+<body>
+        <svg class="sequence-diagram" role="img" aria-labelledby="seq-title seq-desc" viewBox="0 0 1500 950" preserveAspectRatio="xMidYMid meet">
+            <title id="seq-title">VisionGuard image-based face search sequence diagram</title>
+            <desc id="seq-desc">Participants: User, React App, API Server, Search Service, Index DB, Video Storage, Worker. Shows requests and responses with activation bars and optional clip export flow.</desc>
+
+            <!-- Lifeline x positions -->
+            <!-- 7 participants evenly spaced -->
+            <defs>
+                <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead-solid"/>
+                </marker>
+                <marker id="arrow-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead-dash"/>
+                </marker>
+            </defs>
+
+            <!-- Participant labels -->
+            <g class="participants" aria-label="Participants">
+                <text class="label" x="100" y="40" text-anchor="middle">User (actor)</text>
+                <text class="label" x="300" y="40" text-anchor="middle">React App (Frontend)</text>
+                <text class="label" x="500" y="32" text-anchor="middle">
+                    <tspan x="500" dy="0">API Server</tspan>
+                    <tspan x="500" dy="14">(FastAPI)</tspan>
+                </text>
+                <text class="label" x="700" y="32" text-anchor="middle">
+                    <tspan x="700" dy="0">Search Service</tspan>
+                    <tspan x="700" dy="14">(embedding and matching)</tspan>
+                </text>
+                <text class="label" x="900" y="32" text-anchor="middle">
+                    <tspan x="900" dy="0">Index DB FAISS</tspan>
+                    <tspan x="900" dy="14">and SQL (Index)</tspan>
+                </text>
+                <text class="label" x="1100" y="40" text-anchor="middle">Video Storage (Storage)</text>
+                <text class="label" x="1300" y="40" text-anchor="middle">Worker FFmpeg Job Queue (Worker)</text>
+            </g>
+
+            <!-- Lifelines -->
+            <g class="lifelines" aria-label="Lifelines">
+                <line x1="100" y1="60" x2="100" y2="860" class="lifeline"/>
+                <line x1="300" y1="60" x2="300" y2="860" class="lifeline"/>
+                <line x1="500" y1="60" x2="500" y2="860" class="lifeline"/>
+                <line x1="700" y1="60" x2="700" y2="860" class="lifeline"/>
+                <line x1="900" y1="60" x2="900" y2="860" class="lifeline"/>
+                <line x1="1100" y1="60" x2="1100" y2="860" class="lifeline"/>
+                <line x1="1300" y1="60" x2="1300" y2="860" class="lifeline"/>
+            </g>
+
+            <!-- Activation bars (shown when active) -->
+            <g class="activations">
+                <!-- API active around handling request, search, thumbnails, export notify -->
+                <rect x="492" y="160" width="16" height="140" class="activation"/>
+                <rect x="492" y="460" width="16" height="120" class="activation"/>
+                <rect x="492" y="660" width="16" height="100" class="activation"/>
+                <rect x="492" y="780" width="16" height="60" class="activation"/>
+
+                <!-- Search Service active for embedding and search -->
+                <rect x="692" y="220" width="16" height="220" class="activation"/>
+                <!-- Self-call short activation -->
+                <rect x="710" y="280" width="12" height="60" class="activation"/>
+
+                <!-- Worker active during clip creation -->
+                <rect x="1292" y="720" width="16" height="90" class="activation"/>
+            </g>
+
+            <!-- Messages -->
+            <g class="messages" aria-label="Messages">
+                <!-- User -> React App : Upload face image -->
+                <line x1="100" y1="120" x2="300" y2="120" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="200" y="110" class="msg-label">Upload face image</text>
+
+                <!-- React App -> API Server : POST /query-image (image) -->
+                <line x1="300" y1="180" x2="500" y2="180" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="410" y="168" class="msg-label">POST /query-image (image)</text>
+
+                <!-- API Server -> Search Service : Request embedding for image -->
+                <line x1="500" y1="220" x2="700" y2="220" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="610" y="208" class="msg-label">Request embedding for image</text>
+
+                <!-- Search Service self call: Compute embedding (shown as a short self-arrow, not a loop) -->
+                <line x1="700" y1="280" x2="740" y2="280" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="750" y="268" class="msg-label">Compute embedding (InsightFace or CLIP)</text>
+
+                <!-- Search Service -> Index: FAISS search face index -->
+                <line x1="700" y1="340" x2="900" y2="340" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="810" y="328" class="msg-label">FAISS search face index</text>
+
+                <!-- Index -> Search Service : Return top frames -->
+                <line x1="900" y1="380" x2="700" y2="380" class="msg resp" marker-end="url(#arrow-dash)"/>
+                <text x="800" y="370" class="msg-label">Return top frame ids and scores</text>
+
+                <!-- Search Service -> API Server : Return matches -->
+                <line x1="700" y1="420" x2="500" y2="420" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="600" y="410" class="msg-label">Return matches frame ids ts score</text>
+
+                <!-- API Server -> Video Storage : Request thumbnails -->
+                <line x1="500" y1="500" x2="1100" y2="500" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="800" y="490" class="msg-label">Request thumbnails and frame paths</text>
+
+                <!-- Video Storage -> API Server : Return thumbnails (dashed) -->
+                <line x1="1100" y1="540" x2="500" y2="540" class="msg resp" marker-end="url(#arrow-dash)"/>
+                <text x="800" y="530" class="msg-label">Return thumbnail URLs</text>
+
+                <!-- API Server -> React App : Return results -->
+                <line x1="500" y1="580" x2="300" y2="580" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="400" y="570" class="msg-label">Return results timestamps thumbnails</text>
+
+                <!-- React App -> User : Display matches -->
+                <line x1="300" y1="620" x2="100" y2="620" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="200" y="610" class="msg-label">Display matches</text>
+
+                <!-- Optional export flow -->
+                <!-- React App -> API Server : POST /export (frame id) -->
+                <line x1="300" y1="700" x2="500" y2="700" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="400" y="690" class="msg-label">POST /export (frame id)</text>
+
+                <!-- API -> Worker : Enqueue clip job -->
+                <line x1="500" y1="740" x2="1300" y2="740" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="900" y="730" class="msg-label">Enqueue clip job</text>
+
+                <!-- Worker -> Storage : Read video and cut clip -->
+                <line x1="1300" y1="770" x2="1100" y2="770" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="1200" y="760" class="msg-label">Read video and cut clip</text>
+
+                <!-- Storage -> Worker : Save clip and return clip URL (dashed) -->
+                <line x1="1100" y1="800" x2="1300" y2="800" class="msg resp" marker-end="url(#arrow-dash)"/>
+                <text x="1200" y="790" class="msg-label">Save clip and return clip URL</text>
+
+                <!-- Worker -> API : Notify job complete -->
+                <line x1="1300" y1="830" x2="500" y2="830" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="900" y="820" class="msg-label">Notify job complete</text>
+
+                <!-- API -> React : Notify clip ready -->
+                <line x1="500" y1="860" x2="300" y2="860" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="400" y="850" class="msg-label">Notify clip ready</text>
+
+                <!-- React -> User : Show clip link -->
+                <line x1="300" y1="890" x2="100" y2="890" class="msg req" marker-end="url(#arrow-solid)"/>
+                <text x="200" y="880" class="msg-label">Show clip link</text>
+            </g>
+
+            <!-- Lifeline end markers and timestamps at right margin -->
+            <g class="timeline">
+                <text x="1460" y="560" class="ts" text-anchor="end">Search completed</text>
+                <circle cx="1470" cy="555" r="4" class="ts-dot"/>
+                <text x="1460" y="875" class="ts" text-anchor="end">Clip export ready</text>
+                <circle cx="1470" cy="870" r="4" class="ts-dot"/>
+            </g>
+        </svg>
+</body>
+</html>
+
+

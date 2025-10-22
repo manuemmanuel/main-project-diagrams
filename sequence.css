@@ -1,0 +1,70 @@
+/* Minimalist sequence diagram styles */
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --req: #2563eb;     /* blue for requests */
+  --resp: #0ea5e9;    /* cyan for responses */
+  --activation: #111827; /* dark bars */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page-header { text-align: center; padding: 20px 12px 8px; }
+.page-header h1 { margin: 0; font-size: clamp(20px, 2.6vw, 32px); font-weight: 650; }
+.page-header .subtitle { margin: 6px 0 0; color: var(--muted); font-size: clamp(12px, 1.6vw, 16px); }
+
+.diagram-container { max-width: 1400px; margin: 0 auto; padding: 12px; }
+
+.sequence-diagram { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: block; }
+
+.label { font-size: 13px; fill: var(--text); font-weight: 600; }
+
+.lifeline { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+
+.activation { fill: var(--activation); opacity: 0.1; stroke: var(--activation); stroke-width: 1; }
+
+.msg { stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.msg.req { stroke: var(--req); }
+.msg.resp { stroke: var(--resp); stroke-dasharray: 6 6; }
+
+.arrowhead-solid { fill: var(--req); }
+.arrowhead-dash { fill: var(--resp); }
+
+.msg-label { font-size: 12px; fill: var(--muted); pointer-events: none; }
+
+.ts { font-size: 12px; fill: var(--muted); }
+.ts-dot { fill: var(--muted); }
+
+.transcript { margin: 14px auto; max-width: 1000px; color: var(--muted); font-size: 14px; }
+.transcript ol { margin: 6px 0 0 20px; }
+.transcript li { margin: 3px 0; }
+
+@media (max-width: 900px) {
+  .label { font-size: 11px; }
+  .msg-label { font-size: 11px; }
+}
+
+/* Increase responsiveness by reducing stroke widths and label sizes on very small screens */
+@media (max-width: 700px) {
+  .msg { stroke-width: 1.8; }
+  .lifeline { stroke-width: 1.6; stroke-dasharray: 3 5; }
+  .label { font-size: 10px; }
+  .msg-label { font-size: 10px; }
+}
+
+@media (max-width: 520px) {
+  .msg { stroke-width: 1.6; }
+  .label { font-size: 9px; }
+  .msg-label { font-size: 9px; }
+}
+
+

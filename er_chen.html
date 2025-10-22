@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity Relationship Diagram (Chen Notation)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="er_chen.css">
+</head>
+<body>
+    <main class="wrapper">
+        <svg class="diagram" role="img" aria-labelledby="title desc" viewBox="0 0 1800 1200" preserveAspectRatio="xMidYMid meet">
+            <title id="title">Entity Relationship Diagram (Chen Notation)</title>
+            <desc id="desc">Conceptual ER diagram for the VisionGuard Intelligent Video Surveillance System using Chen notation. Entities are rectangles, attributes ellipses, and relationships diamonds with 1:N cardinalities. Primary keys are underlined; foreign keys are labeled (FK).</desc>
+
+            <defs>
+                <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/>
+                </filter>
+            </defs>
+
+            <text x="800" y="36" text-anchor="middle" class="title">Entity Relationship Diagram (Chen Notation)</text>
+
+            <!-- Entities (rectangles) -->
+            <!-- Row 1: User, Video, Frame, Detection -->
+            <g aria-label="Entity User" class="entity" transform="translate(120,120)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">User</text>
+                <!-- Attributes as ellipses -->
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="110" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">user_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(-200,10)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">username</text><line x1="200" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,60)"><ellipse cx="0" cy="0" rx="90" ry="18"/><text x="0" y="4" text-anchor="middle">email</text><line x1="210" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="130" ry="18"/><text x="0" y="4" text-anchor="middle">password_hash</text><line x1="-140" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">role</text><line x1="-140" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(360,110)"><ellipse cx="0" cy="0" rx="120" ry="18"/><text x="0" y="4" text-anchor="middle">created_at</text><line x1="-140" y1="-110" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Video" class="entity" transform="translate(520,120)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">Video</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="110" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">video_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(-200,10)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">filename</text><line x1="200" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,60)"><ellipse cx="0" cy="0" rx="120" ry="18"/><text x="0" y="4" text-anchor="middle">storage_path</text><line x1="210" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-140,110)"><ellipse cx="0" cy="0" rx="80" ry="18"/><text x="0" y="4" text-anchor="middle">duration</text><line x1="140" y1="-110" x2="0" y2="0"/></g>
+                    <g transform="translate(340,10)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text x="0" y="4" text-anchor="middle">uploaded_at</text><line x1="-150" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="130" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) uploaded_by</text><line x1="-170" y1="-60" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Frame" class="entity" transform="translate(980,120)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">Frame</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">frame_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">index</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-160,60)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">timestamp</text><line x1="160" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(340,10)"><ellipse cx="0" cy="0" rx="120" ry="18"/><text x="0" y="4" text-anchor="middle">image_path</text><line x1="-160" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(340,60)"><ellipse cx="0" cy="0" rx="110" ry="18"/><text x="0" y="4" text-anchor="middle">clip_path</text><line x1="-160" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(340,110)"><ellipse cx="0" cy="0" rx="105" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) video_id</text><line x1="-160" y1="-110" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Detection" class="entity" transform="translate(1420,120)">
+                <rect x="0" y="0" width="240" height="44" rx="6"/>
+                <text x="120" y="28" text-anchor="middle" class="entity-name">Detection</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="120" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">detection_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">label</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-160,60)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">score</text><line x1="160" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(340,10)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">bbox</text><line x1="-160" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="130" ry="18"/><text x="0" y="4" text-anchor="middle">embedding_path</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(360,110)"><ellipse cx="0" cy="0" rx="105" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) frame_id</text><line x1="-180" y1="-110" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <!-- Row 2: Face, FaceProfile, Event, Embedding, Alert -->
+            <g aria-label="Entity Face" class="entity" transform="translate(120,560)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">Face</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">face_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="130" ry="18"/><text x="0" y="4" text-anchor="middle">embedding_path</text><line x1="-180" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text x="0" y="4" text-anchor="middle">confidence</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="105" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) frame_id</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,60)"><ellipse cx="0" cy="0" rx="135" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) person_id (optional)</text><line x1="210" y1="-60" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity FaceProfile" class="entity" transform="translate(520,560)">
+                <rect x="0" y="0" width="260" height="44" rx="6"/>
+                <text x="130" y="28" text-anchor="middle" class="entity-name">FaceProfile</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">person_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="70" ry="18"/><text x="0" y="4" text-anchor="middle">name</text><line x1="-180" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="85" ry="18"/><text x="0" y="4" text-anchor="middle">metadata</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(360,110)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">created_at</text><line x1="-180" y1="-110" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Event" class="entity" transform="translate(980,560)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">Event</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">event_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="60" ry="18"/><text x="0" y="4" text-anchor="middle">type</text><line x1="-180" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="80" ry="18"/><text x="0" y="4" text-anchor="middle">severity</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text x="0" y="4" text-anchor="middle">timestamp</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,110)"><ellipse cx="0" cy="0" rx="60" ry="18"/><text x="0" y="4" text-anchor="middle">meta</text><line x1="-180" y1="-110" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,60)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">created_at</text><line x1="210" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,110)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) video_id</text><line x1="210" y1="-110" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Embedding" class="entity" transform="translate(1420,560)">
+                <rect x="0" y="0" width="240" height="44" rx="6"/>
+                <text x="120" y="28" text-anchor="middle" class="entity-name">Embedding</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="120" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">embedding_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="105" ry="18"/><text x="0" y="4" text-anchor="middle">vector_path</text><line x1="-180" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text x="0" y="4" text-anchor="middle">model_used</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="105" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) frame_id</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <g aria-label="Entity Alert" class="entity" transform="translate(520,920)">
+                <rect x="0" y="0" width="220" height="44" rx="6"/>
+                <text x="110" y="28" text-anchor="middle" class="entity-name">Alert</text>
+                <g class="attrs">
+                    <g transform="translate(-180,-50)"><ellipse cx="0" cy="0" rx="95" ry="18"/><text class="pk" x="0" y="4" text-anchor="middle"><tspan class="uline">alert_id</tspan></text><line x1="180" y1="50" x2="0" y2="0"/></g>
+                    <g transform="translate(360,10)"><ellipse cx="0" cy="0" rx="65" ry="18"/><text x="0" y="4" text-anchor="middle">status</text><line x1="-180" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(360,60)"><ellipse cx="0" cy="0" rx="85" ry="18"/><text x="0" y="4" text-anchor="middle">sent_at</text><line x1="-180" y1="-60" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,10)"><ellipse cx="0" cy="0" rx="100" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) event_id</text><line x1="210" y1="-10" x2="0" y2="0"/></g>
+                    <g transform="translate(-210,60)"><ellipse cx="0" cy="0" rx="130" ry="18"/><text x="0" y="4" text-anchor="middle">(FK) sent_to_user_id</text><line x1="210" y1="-60" x2="0" y2="0"/></g>
+                </g>
+            </g>
+
+            <!-- Relationship diamonds and cardinalities -->
+            <!-- Uploads User-Video -->
+            <g class="rel" aria-label="Relationship Uploads between User and Video">
+                <polygon points="360,180 390,160 420,180 390,200" class="diamond"/>
+                <line x1="320" y1="180" x2="360" y2="180"/>
+                <line x1="420" y1="180" x2="450" y2="180"/>
+                <text x="390" y="154" text-anchor="middle" class="rel-name">Uploads</text>
+                <text x="330" y="172" class="card">1</text>
+                <text x="438" y="172" class="card">N</text>
+            </g>
+            <!-- Contains Video-Frame -->
+            <g class="rel" aria-label="Relationship Contains between Video and Frame">
+                <polygon points="710,180 740,160 770,180 740,200" class="diamond"/>
+                <line x1="670" y1="180" x2="710" y2="180"/>
+                <line x1="770" y1="180" x2="800" y2="180"/>
+                <text x="740" y="154" text-anchor="middle" class="rel-name">Contains</text>
+                <text x="680" y="172" class="card">1</text>
+                <text x="792" y="172" class="card">N</text>
+            </g>
+            <!-- Has Frame-Detection -->
+            <g class="rel" aria-label="Relationship Has between Frame and Detection">
+                <polygon points="1060,180 1090,160 1120,180 1090,200" class="diamond"/>
+                <line x1="1020" y1="180" x2="1060" y2="180"/>
+                <line x1="1120" y1="180" x2="1150" y2="180"/>
+                <text x="1090" y="154" text-anchor="middle" class="rel-name">Has</text>
+                <text x="1032" y="172" class="card">1</text>
+                <text x="1140" y="172" class="card">N</text>
+            </g>
+            <!-- Captures Frame-Face -->
+            <g class="rel" aria-label="Relationship Captures between Frame and Face">
+                <polygon points="650,520 680,500 710,520 680,540" class="diamond"/>
+                <line x1="630" y1="520" x2="650" y2="520"/>
+                <line x1="710" y1="520" x2="800" y2="520"/>
+                <text x="680" y="494" text-anchor="middle" class="rel-name">Captures</text>
+                <text x="640" y="512" class="card">N</text>
+                <text x="790" y="512" class="card">1</text>
+            </g>
+            <!-- Identifies Face-FaceProfile (N to 1) -->
+            <g class="rel" aria-label="Relationship Identifies between Face and FaceProfile">
+                <polygon points="420,520 450,500 480,520 450,540" class="diamond"/>
+                <line x1="320" y1="520" x2="420" y2="520"/>
+                <line x1="480" y1="520" x2="450" y2="520"/>
+                <text x="450" y="494" text-anchor="middle" class="rel-name">Identifies</text>
+                <text x="332" y="512" class="card">N</text>
+                <text x="468" y="512" class="card">1</text>
+            </g>
+            <!-- Generates Video-Event -->
+            <g class="rel" aria-label="Relationship Generates between Video and Event">
+                <polygon points="710,520 740,500 770,520 740,540" class="diamond"/>
+                <line x1="670" y1="520" x2="710" y2="520"/>
+                <line x1="770" y1="520" x2="800" y2="520"/>
+                <text x="740" y="494" text-anchor="middle" class="rel-name">Generates</text>
+                <text x="680" y="512" class="card">1</text>
+                <text x="792" y="512" class="card">N</text>
+            </g>
+            <!-- Triggers Event-Alert -->
+            <g class="rel" aria-label="Relationship Triggers between Event and Alert">
+                <polygon points="610,760 640,740 670,760 640,780" class="diamond"/>
+                <line x1="640" y1="760" x2="560" y2="892"/>
+                <line x1="800" y1="542" x2="640" y2="760"/>
+                <text x="640" y="734" text-anchor="middle" class="rel-name">Triggers</text>
+                <text x="780" y="600" class="card">1</text>
+                <text x="570" y="872" class="card">N</text>
+            </g>
+            <!-- Represents Frame-Embedding -->
+            <g class="rel" aria-label="Relationship Represents between Frame and Embedding">
+                <polygon points="1060,520 1090,500 1120,520 1090,540" class="diamond"/>
+                <line x1="1020" y1="520" x2="1060" y2="520"/>
+                <line x1="1120" y1="520" x2="1150" y2="520"/>
+                <text x="1090" y="494" text-anchor="middle" class="rel-name">Represents</text>
+                <text x="1032" y="512" class="card">1</text>
+                <text x="1140" y="512" class="card">N</text>
+            </g>
+
+            <!-- Legend bottom-right -->
+            <g class="legend" transform="translate(1220,900)">
+                <rect x="0" y="0" width="340" height="170" rx="8"/>
+                <text x="12" y="24" class="legend-title">Legend</text>
+                <g transform="translate(16,40)">
+                    <rect x="0" y="-14" width="60" height="28" rx="4"/><text x="76" y="0">Rectangle → Entity</text>
+                </g>
+                <g transform="translate(16,74)">
+                    <ellipse cx="30" cy="0" rx="30" ry="14"/><text x="76" y="4">Ellipse → Attribute</text>
+                </g>
+                <g transform="translate(16,108)">
+                    <polygon points="0,-14 30,-28 60,-14 30,0"/><text x="76" y="0">Diamond → Relationship</text>
+                </g>
+                <text x="16" y="148"><tspan class="uline">Underlined</tspan> → Primary Key; (FK) → Foreign Key</text>
+            </g>
+        </svg>
+    </main>
+</body>
+</html>
+
+

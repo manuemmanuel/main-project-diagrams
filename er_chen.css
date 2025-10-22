@@ -1,0 +1,43 @@
+/* Chen Notation ER styles */
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #94a3b8;
+}
+
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+.wrapper { max-width: 1600px; margin: 0 auto; padding: 0; }
+.diagram { width: 100%; height: auto; background: #fff; }
+
+.title { font-size: 22px; font-weight: 700; fill: var(--text); }
+
+.entity rect { fill: #ffffff; stroke: var(--line); filter: url(#shadow); }
+.entity-name { fill: var(--text); font-weight: 700; font-size: 14px; }
+
+.attrs ellipse { fill: #eef2ff; stroke: var(--line); }
+.attrs text { fill: var(--muted); font-size: 12px; user-select: text; }
+.attrs line { stroke: var(--line); }
+.uline { text-decoration: underline; }
+.pk { font-weight: 700; }
+
+.rel line { stroke: var(--line); }
+.rel .diamond { fill: #f8fafc; stroke: var(--line); }
+.rel-name { fill: var(--muted); font-size: 12px; }
+.card { fill: var(--muted); font-size: 11px; font-weight: 700; }
+
+.legend rect { fill: #f8fafc; stroke: var(--line); }
+.legend-title { font-weight: 700; fill: var(--text); }
+.legend text { fill: var(--muted); font-size: 12px; }
+
+.sr { max-width: 1200px; margin: 12px auto 24px; color: var(--muted); font-size: 14px; }
+.sr h2 { margin: 10px 0 6px; color: var(--text); font-size: 16px; }
+.sr ul { margin: 4px 0 12px 18px; }
+.sr li { margin: 2px 0; }
+
+@media (max-width: 1000px) {
+  .entity-name { font-size: 13px; }
+  .attrs text { font-size: 11px; }
+}
+
+

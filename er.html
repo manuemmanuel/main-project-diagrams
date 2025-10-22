@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity Relationship Diagram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="er.css">
+</head>
+<body>
+    <main class="diagram-wrapper">
+        <svg class="er-diagram" role="img" aria-labelledby="er-title er-desc" viewBox="0 0 1600 1150" preserveAspectRatio="xMidYMid meet">
+            <title id="er-title">Entity Relationship Diagram</title>
+            <desc id="er-desc">VisionGuard database schema rendered in Chen notation with entities as rectangles, attributes as ovals, relationships as diamonds, and PK/FK markers on attributes. Cardinalities are labeled with 1 and N.</desc>
+
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead"/>
+                </marker>
+            </defs>
+
+            <!-- Title -->
+            <text x="750" y="36" text-anchor="middle" class="title">Entity Relationship Diagram</text>
+
+            <!-- Legend -->
+            <g class="legend" transform="translate(30,60)">
+                <rect x="0" y="0" width="320" height="110" rx="8"/>
+                <text x="12" y="22" class="legend-title">Legend</text>
+                <text x="12" y="44" class="legend-item"><tspan class="marker">PK</tspan> Primary key (on attribute oval)</text>
+                <text x="12" y="66" class="legend-item"><tspan class="marker">FK</tspan> Foreign key (on attribute oval)</text>
+                <g transform="translate(12,74)">
+                    <polygon points="0,12 30,0 60,12 30,24" class="rel-diamond"/>
+                    <text x="70" y="16" class="legend-item">Diamond = relationship</text>
+                </g>
+            </g>
+            <!-- Entities (rectangles) and attribute ovals (Chen) -->
+            <!-- USERS entity -->
+            <g class="entity" transform="translate(80,140)">
+                <rect x="0" y="0" width="220" height="40" rx="6"/>
+                <text x="110" y="24" text-anchor="middle" class="entity-title">Users</text>
+                <!-- attributes -->
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="90" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> user_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="80" ry="18"/><text x="-90" y="24" text-anchor="middle">username varchar</text>
+                    <ellipse cx="-90" cy="60" rx="70" ry="18"/><text x="-90" y="64" text-anchor="middle">email varchar</text>
+                    <ellipse cx="-30" cy="100" rx="110" ry="18"/><text x="-30" y="104" text-anchor="middle">password_hash varchar</text>
+                    <ellipse cx="260" cy="20" rx="60" ry="18"/><text x="260" y="24" text-anchor="middle">role varchar</text>
+                    <ellipse cx="260" cy="60" rx="105" ry="18"/><text x="260" y="64" text-anchor="middle">created_at timestamp</text>
+                    <!-- connectors -->
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="60" class="rel"/>
+                    <line x1="220" y1="20" x2="200" y2="20" class="rel"/>
+                    <line x1="220" y1="20" x2="155" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- VIDEOS entity -->
+            <g class="entity" transform="translate(420,140)">
+                <rect x="0" y="0" width="230" height="40" rx="6"/>
+                <text x="115" y="24" text-anchor="middle" class="entity-title">Videos</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="90" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> video_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="80" ry="18"/><text x="-90" y="24" text-anchor="middle">filename varchar</text>
+                    <ellipse cx="-90" cy="60" rx="95" ry="18"/><text x="-90" y="64" text-anchor="middle">storage_path varchar</text>
+                    <ellipse cx="-10" cy="100" rx="70" ry="18"/><text x="-10" y="104" text-anchor="middle">duration float</text>
+                    <ellipse cx="260" cy="20" rx="110" ry="18"/><text x="260" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> uploaded_by user_id</text>
+                    <ellipse cx="260" cy="60" rx="110" ry="18"/><text x="260" y="64" text-anchor="middle">uploaded_at timestamp</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="60" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="100" class="rel"/>
+                    <line x1="230" y1="20" x2="145" y2="20" class="rel"/>
+                    <line x1="230" y1="20" x2="145" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- FRAMES entity -->
+            <g class="entity" transform="translate(800,140)">
+                <rect x="0" y="0" width="230" height="40" rx="6"/>
+                <text x="115" y="24" text-anchor="middle" class="entity-title">Frames</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="90" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> frame_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="100" ry="18"/><text x="-90" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> video_id video_id</text>
+                    <ellipse cx="-60" cy="60" rx="60" ry="18"/><text x="-60" y="64" text-anchor="middle">index int</text>
+                    <ellipse cx="10" cy="100" rx="90" ry="18"/><text x="10" y="104" text-anchor="middle">timestamp float</text>
+                    <ellipse cx="250" cy="20" rx="95" ry="18"/><text x="250" y="24" text-anchor="middle">image_path varchar</text>
+                    <ellipse cx="250" cy="60" rx="85" ry="18"/><text x="250" y="64" text-anchor="middle">clip_path varchar</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-60" y2="60" class="rel"/>
+                    <line x1="0" y1="20" x2="10" y2="100" class="rel"/>
+                    <line x1="230" y1="20" x2="155" y2="20" class="rel"/>
+                    <line x1="230" y1="20" x2="155" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- DETECTIONS entity -->
+            <g class="entity" transform="translate(1180,140)">
+                <rect x="0" y="0" width="230" height="40" rx="6"/>
+                <text x="115" y="24" text-anchor="middle" class="entity-title">Detections</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="100" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> detection_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="95" ry="18"/><text x="-90" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> frame_id frame_id</text>
+                    <ellipse cx="-40" cy="60" rx="70" ry="18"/><text x="-40" y="64" text-anchor="middle">label varchar</text>
+                    <ellipse cx="30" cy="100" rx="60" ry="18"/><text x="30" y="104" text-anchor="middle">score float</text>
+                    <ellipse cx="250" cy="20" rx="70" ry="18"/><text x="250" y="24" text-anchor="middle">bbox varchar</text>
+                    <ellipse cx="250" cy="60" rx="110" ry="18"/><text x="250" y="64" text-anchor="middle">embedding_path varchar</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-40" y2="60" class="rel"/>
+                    <line x1="0" y1="20" x2="30" y2="100" class="rel"/>
+                    <line x1="230" y1="20" x2="155" y2="20" class="rel"/>
+                    <line x1="230" y1="20" x2="155" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- FACES entity -->
+            <g class="entity" transform="translate(80,480)">
+                <rect x="0" y="0" width="240" height="40" rx="6"/>
+                <text x="120" y="24" text-anchor="middle" class="entity-title">Faces</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="85" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> face_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="95" ry="18"/><text x="-90" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> frame_id frame_id</text>
+                    <ellipse cx="-70" cy="60" rx="110" ry="18"/><text x="-70" y="64" text-anchor="middle">person_id UUID nullable</text>
+                    <ellipse cx="250" cy="20" rx="110" ry="18"/><text x="250" y="24" text-anchor="middle">embedding_path varchar</text>
+                    <ellipse cx="250" cy="60" rx="85" ry="18"/><text x="250" y="64" text-anchor="middle">confidence float</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="60" class="rel"/>
+                    <line x1="240" y1="20" x2="165" y2="20" class="rel"/>
+                    <line x1="240" y1="20" x2="165" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- FACEPROFILES entity -->
+            <g class="entity" transform="translate(420,480)">
+                <rect x="0" y="0" width="260" height="40" rx="6"/>
+                <text x="130" y="24" text-anchor="middle" class="entity-title">FaceProfiles</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="95" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> person_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="70" ry="18"/><text x="-90" y="24" text-anchor="middle">name varchar</text>
+                    <ellipse cx="-30" cy="60" rx="80" ry="18"/><text x="-30" y="64" text-anchor="middle">metadata json</text>
+                    <ellipse cx="260" cy="20" rx="115" ry="18"/><text x="260" y="24" text-anchor="middle">created_at timestamp</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-30" y2="60" class="rel"/>
+                    <line x1="260" y1="20" x2="185" y2="20" class="rel"/>
+                </g>
+            </g>
+
+            <!-- EVENTS entity -->
+            <g class="entity" transform="translate(800,480)">
+                <rect x="0" y="0" width="240" height="40" rx="6"/>
+                <text x="120" y="24" text-anchor="middle" class="entity-title">Events</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="90" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> event_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="70" ry="18"/><text x="-90" y="24" text-anchor="middle">type varchar</text>
+                    <ellipse cx="-90" cy="60" rx="100" ry="18"/><text x="-90" y="64" text-anchor="middle"><tspan class="fk">FK</tspan> video_id video_id</text>
+                    <ellipse cx="-10" cy="100" rx="90" ry="18"/><text x="-10" y="104" text-anchor="middle">timestamp float</text>
+                    <ellipse cx="250" cy="20" rx="70" ry="18"/><text x="250" y="24" text-anchor="middle">severity int</text>
+                    <ellipse cx="250" cy="60" rx="70" ry="18"/><text x="250" y="64" text-anchor="middle">meta json</text>
+                    <ellipse cx="250" cy="100" rx="120" ry="18"/><text x="250" y="104" text-anchor="middle">created_at timestamp</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-90" y2="60" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="100" class="rel"/>
+                    <line x1="240" y1="20" x2="165" y2="20" class="rel"/>
+                    <line x1="240" y1="20" x2="165" y2="60" class="rel"/>
+                    <line x1="240" y1="20" x2="175" y2="100" class="rel"/>
+                </g>
+            </g>
+
+            <!-- EMBEDDINGS entity -->
+            <g class="entity" transform="translate(1180,480)">
+                <rect x="0" y="0" width="240" height="40" rx="6"/>
+                <text x="120" y="24" text-anchor="middle" class="entity-title">Embeddings</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="110" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> embedding_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="100" ry="18"/><text x="-90" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> frame_id frame_id</text>
+                    <ellipse cx="-10" cy="60" rx="90" ry="18"/><text x="-10" y="64" text-anchor="middle">vector_path varchar</text>
+                    <ellipse cx="250" cy="20" rx="80" ry="18"/><text x="250" y="24" text-anchor="middle">model_used varchar</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-10" y2="60" class="rel"/>
+                    <line x1="240" y1="20" x2="165" y2="20" class="rel"/>
+                </g>
+            </g>
+
+            <!-- ALERTS entity -->
+            <g class="entity" transform="translate(80,820)">
+                <rect x="0" y="0" width="260" height="40" rx="6"/>
+                <text x="130" y="24" text-anchor="middle" class="entity-title">Alerts</text>
+                <g class="attr">
+                    <ellipse cx="-70" cy="-20" rx="90" ry="18"/><text x="-70" y="-16" text-anchor="middle"><tspan class="pk">PK</tspan> alert_id UUID</text>
+                    <ellipse cx="-90" cy="20" rx="90" ry="18"/><text x="-90" y="24" text-anchor="middle"><tspan class="fk">FK</tspan> event_id event_id</text>
+                    <ellipse cx="-30" cy="60" rx="120" ry="18"/><text x="-30" y="64" text-anchor="middle"><tspan class="fk">FK</tspan> sent_to_user_id user_id</text>
+                    <ellipse cx="250" cy="20" rx="70" ry="18"/><text x="250" y="24" text-anchor="middle">status varchar</text>
+                    <ellipse cx="250" cy="60" rx="100" ry="18"/><text x="250" y="64" text-anchor="middle">sent_at timestamp</text>
+                    <line x1="0" y1="0" x2="-70" y2="-2" class="rel"/>
+                    <line x1="0" y1="20" x2="-70" y2="20" class="rel"/>
+                    <line x1="0" y1="20" x2="-30" y2="60" class="rel"/>
+                    <line x1="260" y1="20" x2="185" y2="20" class="rel"/>
+                    <line x1="260" y1="20" x2="185" y2="60" class="rel"/>
+                </g>
+            </g>
+
+            <!-- RELATIONSHIP diamonds and connectors with cardinalities -->
+            <!-- Users - Videos -->
+            <g class="relationship">
+                <polygon points="370,190 400,170 430,190 400,210" class="rel-diamond"/>
+                <line x1="300" y1="190" x2="370" y2="190" class="rel"/>
+                <line x1="430" y1="190" x2="420" y2="190" class="rel"/>
+                <text x="335" y="182" class="card">1</text>
+                <text x="420" y="182" class="card">N</text>
+                <text x="400" y="164" class="rel-name" text-anchor="middle">uploads</text>
+            </g>
+            <!-- Videos - Frames -->
+            <g class="relationship">
+                <polygon points="750,190 780,170 810,190 780,210" class="rel-diamond"/>
+                <line x1="650" y1="190" x2="750" y2="190" class="rel"/>
+                <line x1="810" y1="190" x2="800" y2="190" class="rel"/>
+                <text x="700" y="182" class="card">1</text>
+                <text x="795" y="182" class="card">N</text>
+                <text x="780" y="164" class="rel-name" text-anchor="middle">has</text>
+            </g>
+            <!-- Frames - Detections -->
+            <g class="relationship">
+                <polygon points="1130,190 1160,170 1190,190 1160,210" class="rel-diamond"/>
+                <line x1="1030" y1="190" x2="1130" y2="190" class="rel"/>
+                <line x1="1190" y1="190" x2="1180" y2="190" class="rel"/>
+                <text x="1080" y="182" class="card">1</text>
+                <text x="1175" y="182" class="card">N</text>
+                <text x="1160" y="164" class="rel-name" text-anchor="middle">yields</text>
+            </g>
+            <!-- Frames - Faces -->
+            <g class="relationship">
+                <polygon points="620,520 650,500 680,520 650,540" class="rel-diamond"/>
+                <line x1="630" y1="520" x2="800" y2="520" class="rel"/>
+                <line x1="320" y1="520" x2="620" y2="520" class="rel"/>
+                <text x="760" y="512" class="card">1</text>
+                <text x="360" y="512" class="card">N</text>
+                <text x="650" y="494" class="rel-name" text-anchor="middle">contains</text>
+            </g>
+            <!-- Faces - FaceProfiles (optional) -->
+            <g class="relationship">
+                <polygon points="360,520 390,500 420,520 390,540" class="rel-diamond"/>
+                <line x1="320" y1="520" x2="360" y2="520" class="rel"/>
+                <line x1="420" y1="520" x2="420" y2="520" class="rel"/>
+                <text x="340" y="512" class="card">N</text>
+                <text x="410" y="512" class="card">1</text>
+                <text x="390" y="494" class="rel-name" text-anchor="middle">matches</text>
+            </g>
+            <!-- Videos - Events -->
+            <g class="relationship">
+                <polygon points="930,520 960,500 990,520 960,540" class="rel-diamond"/>
+                <line x1="1030" y1="520" x2="990" y2="520" class="rel"/>
+                <line x1="650" y1="520" x2="930" y2="520" class="rel"/>
+                <text x="695" y="512" class="card">1</text>
+                <text x="990" y="512" class="card">N</text>
+                <text x="960" y="494" class="rel-name" text-anchor="middle">triggers</text>
+            </g>
+            <!-- Events - Alerts -->
+            <g class="relationship">
+                <polygon points="520,740 550,720 580,740 550,760" class="rel-diamond"/>
+                <line x1="550" y1="740" x2="320" y2="840" class="rel"/>
+                <line x1="800" y1="560" x2="550" y2="740" class="rel"/>
+                <text x="760" y="620" class="card">1</text>
+                <text x="360" y="820" class="card">N</text>
+                <text x="550" y="712" class="rel-name" text-anchor="middle">produces</text>
+            </g>
+            <!-- Frames - Embeddings -->
+            <g class="relationship">
+                <polygon points="1130,500 1160,480 1190,500 1160,520" class="rel-diamond"/>
+                <line x1="1030" y1="500" x2="1130" y2="500" class="rel"/>
+                <line x1="1190" y1="500" x2="1180" y2="500" class="rel"/>
+                <text x="1080" y="492" class="card">1</text>
+                <text x="1175" y="492" class="card">N</text>
+                <text x="1160" y="474" class="rel-name" text-anchor="middle">has</text>
+            </g>
+        </svg>
+
+        <section class="notes" aria-live="polite">
+            <p>Embeddings are stored in a separate `Embeddings` entity via `vector_path` and `model_used`, keeping large vectors out of the `Frames` metadata. `Alerts` reference `Events` (and `Users`) to record who was notified about each event.</p>
+        </section>
+
+        <section class="sr-table" aria-label="Textual schema table for screen readers">
+            <table>
+                <thead><tr><th>Entity</th><th>Attributes</th></tr></thead>
+                <tbody>
+                    <tr><td>Users</td><td>PK user_id UUID; username varchar; email varchar; password_hash varchar; role varchar; created_at timestamp</td></tr>
+                    <tr><td>Videos</td><td>PK video_id UUID; filename varchar; storage_path varchar; duration float; FK uploaded_by user_id; uploaded_at timestamp</td></tr>
+                    <tr><td>Frames</td><td>PK frame_id UUID; FK video_id video_id; index int; timestamp float; image_path varchar; clip_path varchar</td></tr>
+                    <tr><td>Detections</td><td>PK detection_id UUID; FK frame_id frame_id; label varchar; score float; bbox varchar; embedding_path varchar</td></tr>
+                    <tr><td>Faces</td><td>PK face_id UUID; FK frame_id frame_id; person_id UUID nullable; embedding_path varchar; confidence float</td></tr>
+                    <tr><td>FaceProfiles</td><td>PK person_id UUID; name varchar; metadata json; created_at timestamp</td></tr>
+                    <tr><td>Events</td><td>PK event_id UUID; type varchar; FK video_id video_id; timestamp float; severity int; meta json; created_at timestamp</td></tr>
+                    <tr><td>Embeddings</td><td>PK embedding_id UUID; FK frame_id frame_id; vector_path varchar; model_used varchar</td></tr>
+                    <tr><td>Alerts</td><td>PK alert_id UUID; FK event_id event_id; FK sent_to_user_id user_id; status varchar; sent_at timestamp</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
+
+
